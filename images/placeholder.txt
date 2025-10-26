@@ -1,0 +1,34 @@
+This folder contains the images for Ma Umiya Engineering Devguradiya website.
+
+Required Images (20 total):
+
+Hero/Slider Images:
+- banner.jpg
+- slider1.jpg  
+- slider2.jpg
+- slider3.jpg
+- slider4.jpg
+- slider5.jpg
+
+Service Images:
+- fan.jpg
+- cooler.jpg
+- iron.jpg
+- charger.jpg
+- pump1.jpg
+- pump2.jpg
+
+Gallery Images:
+- gallery1.jpg
+- gallery2.jpg
+- gallery3.jpg
+- gallery4.jpg
+- gallery5.jpg
+- gallery6.jpg
+- gallery7.jpg
+- gallery8.jpg
+
+To generate images:
+1. Use the prompts in GENERATE_IMAGES.md
+2. Or use create_placeholder_images.html for temporary placeholders
+3. Upload all images to this folder with exact filenames above

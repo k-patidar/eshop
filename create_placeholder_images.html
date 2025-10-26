@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Placeholder Images - Ma Umiya Engineering</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .image-generator {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        .image-name {
+            font-weight: bold;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        .image-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        canvas {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+        .download-btn {
+            background: #2563eb;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+        .generate-all {
+            background: #10b981;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 20px auto;
+            display: block;
+        }
+        .generate-all:hover {
+            background: #059669;
+        }
+        .instructions {
+            background: #fef3c7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Create Placeholder Images</h1>
+        
+        <div class="instructions">
+            <strong>Instructions:</strong>
+            <ol>
+                <li>Click "Generate All Placeholders" to create temporary images</li>
+                <li>Download each image by clicking the download button</li>
+                <li>Upload these to your website's images/ folder</li>
+                <li>Replace with real AI-generated images later</li>
+            </ol>
+        </div>
+
+        <button class="generate-all" onclick="generateAllImages()">🎨 Generate All Placeholder Images</button>
+
+        <div id="imageContainer"></div>
+    </div>
+
+    <script>
+        const images = [
+            {name: 'banner.jpg', desc: 'Shop exterior with blue signage', width: 1920, height: 1080},
+            {name: 'slider1.jpg', desc: 'Fan motor repair scene', width: 1920, height: 1080},
+            {name: 'slider2.jpg', desc: 'Cooler repair workshop', width: 1920, height: 1080},
+            {name: 'slider3.jpg', desc: 'Iron repair close-up', width: 1920, height: 1080},
+            {name: 'slider4.jpg', desc: 'Charger PCB soldering', width: 1920, height: 1080},
+            {name: 'slider5.jpg', desc: 'Submersible pump repair', width: 1920, height: 1080},
+            {name: 'fan.jpg', desc: 'Fan repair service', width: 800, height: 600},
+            {name: 'cooler.jpg', desc: 'Cooler repair service', width: 800, height: 600},
+            {name: 'iron.jpg', desc: 'Iron repair service', width: 800, height: 600},
+            {name: 'charger.jpg', desc: 'Charger repair service', width: 800, height: 600},
+            {name: 'pump1.jpg', desc: 'Tubewell pump repair', width: 800, height: 600},
+            {name: 'pump2.jpg', desc: 'Openwell pump repair', width: 800, height: 600},
+            {name: 'gallery1.jpg', desc: 'Motor testing with multimeter', width: 1200, height: 800},
+            {name: 'gallery2.jpg', desc: 'Copper winding close-up', width: 1200, height: 800},
+            {name: 'gallery3.jpg', desc: 'Fan motor components', width: 1200, height: 800},
+            {name: 'gallery4.jpg', desc: 'Cooler pump repair setup', width: 1200, height: 800},
+            {name: 'gallery5.jpg', desc: 'Motor welding sparks', width: 1200, height: 800},
+            {name: 'gallery6.jpg', desc: 'Electrical tools layout', width: 1200, height: 800},
+            {name: 'gallery7.jpg', desc: 'Capacitor replacement', width: 1200, height: 800},
+            {name: 'gallery8.jpg', desc: 'Spare parts storage', width: 1200, height: 800}
+        ];
+
+        function generatePlaceholderImage(imageInfo) {
+            const canvas = document.createElement('canvas');
+            canvas.width = imageInfo.width;
+            canvas.height = imageInfo.height;
+            const ctx = canvas.getContext('2d');
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            gradient.addColorStop(0, '#2563eb');
+            gradient.addColorStop(1, '#1d4ed8');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Add some geometric shapes for visual interest
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.1)';
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.arc(
+                    Math.random() * canvas.width,
+                    Math.random() * canvas.height,
+                    Math.random() * 100 + 50,
+                    0,
+                    2 * Math.PI
+                );
+                ctx.fill();
+            }
+
+            // Add workshop tools icons (simplified)
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            ctx.font = `${canvas.width / 20}px Arial`;
+            const tools = ['🔧', '⚡', '🔌', '⚙️', '🛠️'];
+            tools.forEach((tool, index) => {
+                ctx.fillText(
+                    tool,
+                    (canvas.width / 6) * (index + 1),
+                    canvas.height / 3
+                );
+            });
+
+            // Main text
+            ctx.fillStyle = 'white';
+            ctx.font = `bold ${canvas.width / 25}px Arial`;
+            ctx.textAlign = 'center';
+            ctx.fillText('Ma Umiya Engineering', canvas.width / 2, canvas.height / 2 - 40);
+            
+            ctx.font = `${canvas.width / 35}px Arial`;
+            ctx.fillText('Devguradiya', canvas.width / 2, canvas.height / 2);
+            
+            ctx.font = `${canvas.width / 45}px Arial`;
+            ctx.fillText(imageInfo.desc, canvas.width / 2, canvas.height / 2 + 40);
+            
+            // Image filename
+            ctx.font = `${canvas.width / 50}px Arial`;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+            ctx.fillText(imageInfo.name, canvas.width / 2, canvas.height - 30);
+
+            return canvas;
+        }
+
+        function downloadCanvas(canvas, filename) {
+            const link = document.createElement('a');
+            link.download = filename;
+            link.href = canvas.toDataURL('image/jpeg', 0.9);
+            link.click();
+        }
+
+        function generateAllImages() {
+            const container = document.getElementById('imageContainer');
+            container.innerHTML = '';
+
+            images.forEach(imageInfo => {
+                const div = document.createElement('div');
+                div.className = 'image-generator';
+                
+                const canvas = generatePlaceholderImage(imageInfo);
+                canvas.style.maxWidth = '100%';
+                canvas.style.height = 'auto';
+                
+                div.innerHTML = `
+                    <div class="image-name">${imageInfo.name}</div>
+                    <div class="image-desc">${imageInfo.desc} (${imageInfo.width}x${imageInfo.height})</div>
+                `;
+                
+                div.appendChild(canvas);
+                
+                const downloadBtn = document.createElement('button');
+                downloadBtn.className = 'download-btn';
+                downloadBtn.textContent = '📥 Download';
+                downloadBtn.onclick = () => downloadCanvas(canvas, imageInfo.name);
+                
+                div.appendChild(downloadBtn);
+                container.appendChild(div);
+            });
+
+            // Add download all button
+            const downloadAllBtn = document.createElement('button');
+            downloadAllBtn.className = 'generate-all';
+            downloadAllBtn.textContent = '📦 Download All Images';
+            downloadAllBtn.onclick = () => {
+                images.forEach((imageInfo, index) => {
+                    setTimeout(() => {
+                        const canvas = generatePlaceholderImage(imageInfo);
+                        downloadCanvas(canvas, imageInfo.name);
+                    }, index * 500); // Stagger downloads
+                });
+            };
+            container.appendChild(downloadAllBtn);
+        }
+    </script>
+</body>
+</html>
