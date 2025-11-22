@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Ma Umiya Engineering Devguradiya - Electronic Repair Shop</title>
     <meta name="description" content="Professional electronic repair services in Devguradiya. Fan, cooler, iron, charger, and pump repair services. Call 9329058942">
     <meta name="keywords" content="electronic repair, fan repair, cooler repair, iron repair, pump repair, Devguradiya, Dewas">
@@ -31,6 +31,86 @@
         "priceRange": "$$"
     }
     </script>
+    
+    <style>
+        /* Mobile Performance Optimization */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        body {
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Prevent zoom on input focus (iOS) */
+        input, select, textarea {
+            font-size: 16px !important;
+        }
+        
+        /* Mobile-specific improvements */
+        @media (max-width: 768px) {
+            .nav-container {
+                max-width: 100%;
+                padding: 0 15px;
+            }
+            
+            .hero-slider {
+                margin-top: 60px;
+                min-height: 70vh;
+            }
+            
+            .slide-content {
+                max-width: 90%;
+                padding: 1.5rem 1rem;
+            }
+            
+            .services-grid {
+                padding: 0 10px;
+            }
+            
+            .service-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            
+            .contact-grid {
+                padding: 0 10px;
+            }
+            
+            .footer-content {
+                padding: 0 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-slider {
+                min-height: 60vh;
+            }
+            
+            .slide-content h1 {
+                font-size: 1.4rem !important;
+                line-height: 1.3;
+            }
+            
+            .slide-content p {
+                font-size: 0.85rem !important;
+            }
+            
+            .cta-btn {
+                padding: 8px 18px !important;
+                font-size: 0.85rem !important;
+            }
+        }
+    </style>
 </head>
 <body>
     <!-- Header -->
@@ -41,14 +121,14 @@
                     <h2>Ma Umiya Engineering</h2>
                     <span>Devguradiya</span>
                 </div>
-                <ul class="nav-menu">
+                <ul class="nav-menu" id="navMenu">
                     <li><a href="index.html" class="nav-link active">Home</a></li>
                     <li><a href="services.html" class="nav-link">Services</a></li>
                     <li><a href="about.html" class="nav-link">About</a></li>
                     <li><a href="pastwork.html" class="nav-link">Past Work</a></li>
                     <li><a href="contact.html" class="nav-link">Contact</a></li>
                 </ul>
-                <div class="hamburger">
+                <div class="hamburger" id="hamburger">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -102,8 +182,8 @@
             </div>
         </div>
         <div class="slider-nav">
-            <button class="prev-btn"><i class="fas fa-chevron-left"></i></button>
-            <button class="next-btn"><i class="fas fa-chevron-right"></i></button>
+            <button class="prev-btn" aria-label="Previous slide"><i class="fas fa-chevron-left"></i></button>
+            <button class="next-btn" aria-label="Next slide"><i class="fas fa-chevron-right"></i></button>
         </div>
         <div class="slider-dots">
             <span class="dot active" data-slide="0"></span>
@@ -160,17 +240,17 @@
                 <div class="contact-item">
                     <i class="fas fa-phone"></i>
                     <h3>Call & WhatsApp</h3>
-                    <p>9329058942 Atul Patidar</p>
+                    <p><a href="tel:+919329058942" style="color: inherit; text-decoration: none;">9329058942</a></p>
                 </div>
                 <div class="contact-item">
                     <i class="fas fa-clock"></i>
                     <h3>Working Hours</h3>
-                    <p>Mon-Sat: 8:00 AM - 9:00 PM</p>
+                    <p>Mon-Sat: 9:00 AM - 7:00 PM</p>
                 </div>
                 <div class="contact-item">
                     <i class="fas fa-map-marker-alt"></i>
                     <h3>Location</h3>
-                    <p>Deoguradiya, Dewas (M.P.)</p>
+                    <p>Devguradiya, Dewas (M.P.)</p>
                 </div>
             </div>
         </div>
@@ -195,16 +275,48 @@
                 </div>
                 <div class="footer-section">
                     <h3>Contact Info</h3>
-                    <p><i class="fas fa-phone"></i> 9329058942 Atul Patidar</p>
-                    <p><i class="fas fa-map-marker-alt"></i> Deoguradiya, Pin 455118</p>
+                    <p><i class="fas fa-phone"></i> <a href="tel:+919329058942" style="color: inherit; text-decoration: none;">9329058942</a></p>
+                    <p><i class="fas fa-map-marker-alt"></i> Devguradiya, Pin 455116</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Ma Umiya Engineering Deoguradiya. All rights reserved.</p>
+                <p>&copy; 2024 Ma Umiya Engineering Devguradiya. All rights reserved.</p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script>
+        // Mobile Menu Toggle - Backup if script.js doesn't load
+        (function() {
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (hamburger && navMenu) {
+                hamburger.addEventListener('click', function() {
+                    navMenu.classList.toggle('active');
+                    hamburger.classList.toggle('active');
+                });
+                
+                // Close menu when clicking on links
+                const navLinks = navMenu.querySelectorAll('.nav-link');
+                navLinks.forEach(function(link) {
+                    link.addEventListener('click', function() {
+                        navMenu.classList.remove('active');
+                        hamburger.classList.remove('active');
+                    });
+                });
+                
+                // Close menu when clicking outside
+                document.addEventListener('click', function(event) {
+                    const isClickInside = navMenu.contains(event.target) || hamburger.contains(event.target);
+                    if (!isClickInside && navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        hamburger.classList.remove('active');
+                    }
+                });
+            }
+        })();
+    </script>
 </body>
 </html>

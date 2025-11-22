@@ -217,39 +217,70 @@ function initializeContactForm() {
         contactForm.addEventListener('submit', function(e) {
             e.preventDefault();
             
+            const submitBtn = document.getElementById('submitBtn');
+            const formMessage = document.getElementById('formMessage');
+            
+            // Disable submit button
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            
             // Get form data
             const formData = new FormData(contactForm);
-            const name = formData.get('name');
-            const phone = formData.get('phone');
-            const service = formData.get('service');
-            const message = formData.get('message');
             
-            // Basic validation
-            if (!name || !phone || !service || !message) {
-                showNotification('Please fill in all required fields.', 'error');
-                return;
-            }
-            
-            // Phone number validation (Indian format)
-            const phoneRegex = /^[6-9]\d{9}$/;
-            if (!phoneRegex.test(phone)) {
-                showNotification('Please enter a valid 10-digit phone number.', 'error');
-                return;
-            }
-            
-            // Create WhatsApp message
-            const whatsappMessage = `Hi! I'm ${name}. I need help with ${service}. ${message}. Please contact me at ${phone}.`;
-            const whatsappUrl = `https://wa.me/919329058942?text=${encodeURIComponent(whatsappMessage)}`;
-            
-            // Show success message
-            showNotification('Redirecting to WhatsApp...', 'success');
-            
-            // Open WhatsApp
-            setTimeout(() => {
-                window.open(whatsappUrl, '_blank');
-                contactForm.reset();
-            }, 1000);
+            // Send to server
+            fetch('contact_handler.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Show success message
+                    showFormMessage('✓ Thank you! Your inquiry has been submitted successfully. We will contact you soon.', 'success');
+                    
+                    // Open WhatsApp if URL provided
+                    if (data.whatsapp_url) {
+                        setTimeout(() => {
+                            window.open(data.whatsapp_url, '_blank');
+                        }, 1000);
+                    }
+                    
+                    // Reset form
+                    contactForm.reset();
+                    
+                    // Show notification
+                    showNotification('Inquiry submitted successfully!', 'success');
+                } else {
+                    // Show error message
+                    showFormMessage('✗ ' + data.message, 'error');
+                    showNotification(data.message, 'error');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                showFormMessage('✗ An error occurred. Please try again or call us at 9329058942.', 'error');
+                showNotification('Submission failed. Please try again.', 'error');
+            })
+            .finally(() => {
+                // Re-enable submit button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+            });
         });
+    }
+}
+
+// Show form message
+function showFormMessage(message, type) {
+    const formMessage = document.getElementById('formMessage');
+    if (formMessage) {
+        formMessage.innerHTML = `<div class="form-message form-message-${type}">${message}</div>`;
+        formMessage.style.display = 'block';
+        
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+            formMessage.style.display = 'none';
+        }, 5000);
     }
 }
 

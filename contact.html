@@ -37,7 +37,7 @@
     <section class="page-header">
         <div class="container">
             <h1>Contact Us</h1>
-            <p>Get in touch for professional electronic repair services Atul Patidar</p>
+            <p>Get in touch for professional electronic repair services</p>
         </div>
     </section>
 
@@ -48,18 +48,19 @@
                 <!-- Contact Form -->
                 <div class="contact-form-container">
                     <h2>Send Us a Message</h2>
-                    <form class="contact-form" id="contactForm">
+                    <div id="formMessage"></div>
+                    <form class="contact-form" id="contactForm" action="contact_handler.php" method="POST">
                         <div class="form-group">
                             <label for="name">Full Name *</label>
                             <input type="text" id="name" name="name" required>
                         </div>
                         <div class="form-group">
                             <label for="phone">Phone Number *</label>
-                            <input type="tel" id="phone" name="phone" required>
+                            <input type="tel" id="phone" name="phone" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number">
                         </div>
                         <div class="form-group">
                             <label for="email">Email Address</label>
-                            <input type="email" id="email" name="email">
+                            <input type="email" id="email" name="email" placeholder="Optional">
                         </div>
                         <div class="form-group">
                             <label for="service">Service Required *</label>
@@ -79,7 +80,7 @@
                             <label for="message">Message/Problem Description *</label>
                             <textarea id="message" name="message" rows="5" required placeholder="Please describe the problem with your device..."></textarea>
                         </div>
-                        <button type="submit" class="submit-btn">
+                        <button type="submit" class="submit-btn" id="submitBtn">
                             <i class="fas fa-paper-plane"></i> Send Message
                         </button>
                     </form>
@@ -103,7 +104,7 @@
                             <div>
                                 <h3>Visit Our Workshop</h3>
                                 <p>Gram Post Devguradiya<br>
-                                Pin Code 455118<br>
+                                Pin Code 455116<br>
                                 Tehsil Tonkkhurd<br>
                                 Dist. Dewas (M.P.)</p>
                             </div>
@@ -114,7 +115,7 @@
                             <div>
                                 <h3>Working Hours</h3>
                                 <p>Monday to Saturday<br>
-                                8:00 AM - 9:00 PM</p>
+                                9:00 AM - 7:00 PM</p>
                                 <small>Sunday: Closed</small>
                             </div>
                         </div>
@@ -151,9 +152,9 @@
                 <!-- Google Maps Embed Placeholder -->
                 <div class="map-placeholder">
                     <i class="fas fa-map-marked-alt"></i>
-                    <h3>Ma Umiya Engineering Deoguradiya</h3>
-                    <p>Gram Post Deoguradiya, Pin 455118<br>Tehsil Tonkkhurd, Dist. Dewas (M.P.)</p>
-                    <a href="https://maps.google.com/?q=Deoguradiya,+Dewas,+Madhya+Pradesh+455118" target="_blank" class="map-link">
+                    <h3>Ma Umiya Engineering Devguradiya</h3>
+                    <p>Gram Post Devguradiya, Pin 455116<br>Tehsil Tonkkhurd, Dist. Dewas (M.P.)</p>
+                    <a href="https://maps.google.com/?q=Devguradiya,+Dewas,+Madhya+Pradesh+455116" target="_blank" class="map-link">
                         <i class="fas fa-external-link-alt"></i> Open in Google Maps
                     </a>
                 </div>
@@ -205,12 +206,12 @@
                 </div>
                 <div class="footer-section">
                     <h3>Contact Info</h3>
-                    <p><i class="fas fa-phone"></i> 9329058942 </p>
-                    <p><i class="fas fa-map-marker-alt"></i> pipalchok ke pass Devguradiya, Pin 455118</p>
+                    <p><i class="fas fa-phone"></i> 9329058942</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Devguradiya, Pin 455116</p>
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Ma Umiya Engineering Devguradiya. All rights reserved.</p>
+                <p>&copy; 2024 Ma Umiya Engineering Devguradiya. All rights reserved.</p>
             </div>
         </div>
     </footer>
